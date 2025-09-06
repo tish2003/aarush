@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarush Storybook — Bedtime Stories</title>
+  <meta name="description" content="Calm, 5–10 minute Indian bedtime stories with narration, animation ideas, and gentle music." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1020;           /* deep night */
+      --bg-soft: #111737;
+      --text: #f5f7ff;
+      --muted: #c9ccea;
+      --brand: #7cc0ff;        /* moonlight blue */
+      --accent: #ffd27a;       /* warm lamp */
+      --card: #0f1530;
+      --ring: #4769ff33;
+    }
+    :root.light {
+      --bg: #f7f9ff;
+      --bg-soft: #eef2ff;
+      --text: #0f1320;
+      --muted: #4a4f73;
+      --brand: #355cff;
+      --accent: #e09b00;
+      --card: #ffffff;
+      --ring: #355cff22;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; 
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Utility */
+    .container { width: min(1100px, 92vw); margin: 0 auto; }
+    .btn { display:inline-flex; gap:.5rem; align-items:center; padding:.8rem 1rem; border-radius:14px; border:1px solid transparent; background: var(--brand); color:#081028; font-weight:700; text-decoration:none; box-shadow: 0 6px 20px var(--ring); transition: transform .15s ease, box-shadow .2s ease; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 26px var(--ring); }
+    .btn.ghost { background: transparent; border-color: #5463ff44; color: var(--text); }
+    .btn.small{ padding:.55rem .8rem; font-weight:600; }
+    .chip { display:inline-block; font-size:.85rem; padding:.3rem .6rem; border-radius:999px; background: #ffffff14; border:1px solid #ffffff22; color: var(--muted); }
+    .card { background: var(--card); border:1px solid #ffffff14; border-radius: 18px; padding: 1rem; box-shadow: 0 6px 24px rgba(0,0,0,.2); }
+
+    /* Header */
+    header { position: sticky; top:0; z-index:50; backdrop-filter: blur(8px); background: linear-gradient(180deg, rgba(11,16,32,.9), rgba(11,16,32,.6)); border-bottom: 1px solid #ffffff1a; }
+    .nav { display:flex; align-items:center; justify-content:space-between; padding: .9rem 0; }
+    .brand { display:flex; gap:.7rem; align-items:center; font-weight:800; letter-spacing:.4px; }
+    .logo { width: 34px; height: 34px; border-radius: 10px; background: radial-gradient(circle at 30% 30%, var(--accent), #ff8e8e 60%, #7cc0ff); box-shadow: 0 0 30px #ffd27a22 inset, 0 0 18px #7cc0ff33; }
+    .nav-actions { display:flex; gap:.6rem; align-items:center; }
+
+    /* Hero */
+    .hero { position: relative; padding: clamp(2.2rem, 5vw, 4rem) 0 2rem; overflow:hidden; }
+    .hero h1 { font-weight: 800; line-height: 1.1; font-size: clamp(1.7rem, 4.7vw, 3rem); margin: .3rem 0 .8rem; }
+    .hero p { color: var(--muted); max-width: 55ch; }
+    .stars { position:absolute; inset:-20% -10% auto -10%; pointer-events:none; opacity:.25; background: radial-gradient(circle at 10% 20%, #fff 1px, transparent 1px), radial-gradient(circle at 30% 60%, #fff 1px, transparent 1px), radial-gradient(circle at 60% 30%, #fff 1px, transparent 1px), radial-gradient(circle at 80% 80%, #fff 1px, transparent 1px); background-size: 200px 200px, 260px 260px, 320px 320px, 400px 400px; filter: blur(.2px);
+      animation: twinkle 8s linear infinite;
+    }
+    @keyframes twinkle { from{transform:translateY(0)} to{transform: translateY(-20px)} }
+
+    .hero-grid { display:grid; grid-template-columns: 1.2fr .8fr; gap: 1rem; }
+    @media (max-width: 860px){ .hero-grid { grid-template-columns: 1fr; } }
+
+    .player { padding: 1rem; display:grid; gap:.9rem; }
+    .player .thumb { aspect-ratio: 16/9; border-radius: 16px; overflow:hidden; background: linear-gradient(135deg, #1a224a, #251a42); display:grid; place-items:center; color:#cfe2ff; font-weight:700; letter-spacing:.7px; }
+    .player .controls { display:flex; gap:.5rem; flex-wrap:wrap; }
+
+    /* Sections */
+    section { padding: 2rem 0; }
+    h2 { font-size: clamp(1.2rem, 2.8vw, 1.7rem); margin: 0 0 .8rem; }
+
+    .features { display:grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; }
+    @media (max-width: 900px){ .features { grid-template-columns: 1fr; } }
+
+    .library { display:grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; }
+    @media (max-width: 900px){ .library { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px){ .library { grid-template-columns: 1fr; } }
+    .story { position:relative; overflow:hidden; border-radius: 16px; }
+    .story .cover { aspect-ratio: 16/10; border-radius: 12px; background: linear-gradient(135deg, #283a82, #1a2b63); display:grid; place-items:center; color:#dbe7ff; font-weight:800; letter-spacing:.5px; }
+    .story .meta { display:flex; align-items:center; justify-content:space-between; margin-top:.7rem; }
+
+    /* Subscribe */
+    .subscribe { display:grid; grid-template-columns: 1.2fr .8fr; gap:1rem; align-items:center; }
+    @media (max-width: 860px){ .subscribe { grid-template-columns: 1fr; } }
+    .subscribe form { display:flex; gap:.6rem; }
+    .subscribe input { flex:1; padding:.9rem 1rem; border-radius:14px; border:1px solid #ffffff22; background: #0e1433; color: var(--text); outline:none; }
+
+    /* Footer */
+    footer { border-top:1px solid #ffffff1a; color: #a9add1; padding: 2rem 0 3rem; font-size:.9rem; }
+
+    /* Reduced motion respect */
+    @media (prefers-reduced-motion: reduce){
+      .btn, .hero .stars { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav" role="navigation" aria-label="Main">
+      <div class="brand" aria-label="Aarush Storybook home">
+        <div class="logo" aria-hidden="true"></div>
+        <span>Aarush Storybook</span>
+      </div>
+      <div class="nav-actions">
+        <button id="toggleTheme" class="btn small ghost" aria-pressed="false" aria-label="Toggle light mode">☾ Night</button>
+        <a href="#subscribe" class="btn small">Get Daily Story</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="stars" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div>
+          <span class="chip">5–10 min calm stories • Ages 1–10</span>
+          <h1>Bedtime stories from Indian gods, heroes & history — told gently for little ears.</h1>
+          <p>Swap noisy screens for a soothing nightly ritual. One story every evening with narration, soft music, and simple morals that stick for life.</p>
+          <div style="display:flex; gap:.6rem; margin-top:1rem; flex-wrap:wrap;">
+            <a class="btn" href="#today">Play tonight's story</a>
+            <a class="btn ghost" href="#library">Browse library</a>
+          </div>
+        </div>
+        <div class="card player" id="playerCard" aria-live="polite">
+          <div class="thumb" id="thumb">Tonight’s Story Preview</div>
+          <div>
+            <div id="nowTitle" style="font-weight:800;">Loading…</div>
+            <div id="nowMeta" style="color:var(--muted); font-size:.95rem;">—</div>
+          </div>
+          <audio id="audio" preload="metadata" aria-label="Story narration player"></audio>
+          <div class="controls">
+            <button class="btn small" id="playBtn" aria-label="Play">▶ Play</button>
+            <button class="btn small ghost" id="pauseBtn" aria-label="Pause">⏸ Pause</button>
+            <button class="btn small ghost" id="rewindBtn" aria-label="Rewind 15 seconds">⏪ 15s</button>
+            <button class="btn small ghost" id="sleepBtn" aria-label="Start sleep timer">🕒 Sleep 10m</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="features">
+      <h2>Why parents love it</h2>
+      <div class="features">
+        <div class="card">
+          <strong>Rooted in India</strong>
+          <p>Stories from Ganesha, Krishna, Rama, Hanuman, Shivaji, Rani of Jhansi, and more — simplified for kids.</p>
+        </div>
+        <div class="card">
+          <strong>Calm & screen-light</strong>
+          <p>Gentle narration, soft music, bedtime visuals — designed to relax, not excite.</p>
+        </div>
+        <div class="card">
+          <strong>One clear lesson</strong>
+          <p>Each night ends with a simple takeaway: kindness, truth, courage, gratitude, respect.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="today">
+      <h2>Tonight’s story</h2>
+      <div class="card" id="todayCard">
+        <p id="todayText">Loading tonight’s story…</p>
+      </div>
+    </section>
+
+    <section class="container" id="library">
+      <h2>Library</h2>
+      <div class="library" id="libraryGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="container subscribe" id="subscribe">
+      <div>
+        <h2>Get the daily bedtime story in your inbox</h2>
+        <p style="color:var(--muted);">No spam. One calming story each evening with a simple moral.
+        </p>
+      </div>
+      <div class="card">
+        <form id="form" action="#" aria-label="Subscribe form">
+          <input type="email" id="email" placeholder="Your email" required aria-required="true" />
+          <button class="btn" type="submit">Subscribe</button>
+        </form>
+        <p id="formMsg" role="status" style="margin:.6rem 0 0; color: var(--muted);"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div style="display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+      <span>© <span id="year"></span> Aarush Storybook</span>
+      <span><a href="#" style="color:inherit;">Privacy</a> · <a href="#" style="color:inherit;">Terms</a></span>
+    </div>
+  </footer>
+
+  <script>
+    // --- Minimal app state (you can replace with real CMS later)
+    const STORIES = [
+      {
+        id: 'ganesha-tusk',
+        title: 'Why Ganesha Has One Tusk',
+        lengthMin: 6,
+        moral: 'Wisdom comes from patience and sacrifice.',
+        preview: 'A soft moon glows as little Ganesha listens to the river…',
+        audioSrc: 'assets/audio/ganesha-tusk.mp3', // replace with your file
+        text: 'Long ago, little Ganesha watched the quiet river. Sage Vyasa asked him to write the great Mahabharata. The pen broke, but Ganesha did not stop. He gently broke his own tusk to keep writing. Children, sometimes we let go of something small to do something truly good.',
+      },
+      {
+        id: 'krishna-butter',
+        title: 'Krishna and the Butter Pot',
+        lengthMin: 5,
+        moral: 'Joy shared is joy doubled.',
+        preview: 'Tiny feet tiptoe… a butter pot waits in the pantry!',
+        audioSrc: 'assets/audio/krishna-butter.mp3',
+        text: 'In Gokul, Krishna loved butter. One day he climbed up, shared it with his friends and even a little calf. Maa Yashoda smiled — because sharing made the village happier. Children, when we share, our hearts feel full.',
+      },
+      {
+        id: 'hanuman-leap',
+        title: 'Hanuman’s Big Leap',
+        lengthMin: 7,
+        moral: 'Believe in your hidden strength.',
+        preview: 'Waves whisper as Hanuman looks at the faraway island…',
+        audioSrc: 'assets/audio/hanuman-leap.mp3',
+        text: 'When Rama needed help, Hanuman felt small — until friends reminded him of his power. He leapt across the ocean! Children, sometimes courage wakes up when someone believes in us — and we must believe in ourselves too.',
+      },
+      {
+        id: 'shivaji-tiger',
+        title: 'Shivaji and the Tiger',
+        lengthMin: 6,
+        moral: 'True bravery protects others.',
+        preview: 'A rustle in the forest. A tiger’s eyes shine like lanterns…',
+        audioSrc: 'assets/audio/shivaji-tiger.mp3',
+        text: 'Young Shivaji stood calm as a tiger prowled. He protected his companions and guided them to safety. Children, bravery is quiet and kind — it keeps people safe.',
+      },
+      {
+        id: 'rani-jhansi',
+        title: 'Rani Lakshmibai’s Promise',
+        lengthMin: 8,
+        moral: 'Stand tall for what is right.',
+        preview: 'The clink of armor, a quiet oath under the stars…',
+        audioSrc: 'assets/audio/rani-jhansi.mp3',
+        text: 'Rani of Jhansi learned to ride and lead. When her people needed her, she stood firm. Children, doing the right thing can be hard, but it makes us strong inside.',
+      }
+    ];
+
+    // Pick tonight’s story deterministically by date
+    function pickTonightsStory() {
+      const today = new Date();
+      const idx = (today.getFullYear() + today.getMonth() + today.getDate()) % STORIES.length;
+      return STORIES[idx];
+    }
+
+    // Render library grid
+    function renderLibrary() {
+      const grid = document.getElementById('libraryGrid');
+      grid.innerHTML = '';
+      STORIES.forEach(story => {
+        const card = document.createElement('div');
+        card.className = 'story card';
+        card.innerHTML = `
+          <div class="cover" role="img" aria-label="${story.title} placeholder art">${story.title}</div>
+          <div class="meta">
+            <div>
+              <div style="font-weight:700;">${story.title}</div>
+              <div style="color:var(--muted); font-size:.9rem;">${story.lengthMin} min • Moral: ${story.moral}</div>
+            </div>
+            <button class="btn small" data-play="${story.id}">Play</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Initialize player with tonight’s story
+    function initPlayer(story) {
+      const audio = document.getElementById('audio');
+      const nowTitle = document.getElementById('nowTitle');
+      const nowMeta = document.getElementById('nowMeta');
+      const todayText = document.getElementById('todayText');
+      const thumb = document.getElementById('thumb');
+
+      nowTitle.textContent = story.title;
+      nowMeta.textContent = `${story.lengthMin} min • Moral: ${story.moral}`;
+      todayText.textContent = story.text;
+      thumb.textContent = story.title;
+
+      // NOTE: Replace with your real audio files under /assets/audio/
+      audio.src = story.audioSrc;
+      audio.setAttribute('data-current-id', story.id);
+    }
+
+    // Simple controls
+    function bindControls() {
+      const audio = document.getElementById('audio');
+      document.getElementById('playBtn').addEventListener('click', () => audio.play());
+      document.getElementById('pauseBtn').addEventListener('click', () => audio.pause());
+      document.getElementById('rewindBtn').addEventListener('click', () => {
+        audio.currentTime = Math.max(0, audio.currentTime - 15);
+      });
+      document.getElementById('sleepBtn').addEventListener('click', () => {
+        const tenMin = 10 * 60 * 1000;
+        const btn = document.getElementById('sleepBtn');
+        btn.disabled = true; btn.textContent = 'Sleep timer set';
+        setTimeout(() => { audio.pause(); btn.disabled = false; btn.textContent = '🕒 Sleep 10m'; }, tenMin);
+      });
+
+      // Play from library
+      document.getElementById('libraryGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-play]');
+        if(!btn) return;
+        const id = btn.getAttribute('data-play');
+        const story = STORIES.find(s => s.id === id);
+        initPlayer(story);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.getElementById('audio').play();
+      });
+    }
+
+    // Theme toggle (persist)
+    function initTheme() {
+      const toggle = document.getElementById('toggleTheme');
+      const preferred = localStorage.getItem('aarush-theme') || 'dark';
+      if(preferred === 'light') document.documentElement.classList.add('light');
+      toggle.textContent = document.documentElement.classList.contains('light') ? '☀ Light' : '☾ Night';
+      toggle.setAttribute('aria-pressed', document.documentElement.classList.contains('light'));
+      toggle.addEventListener('click', () => {
+        document.documentElement.classList.toggle('light');
+        const isLight = document.documentElement.classList.contains('light');
+        localStorage.setItem('aarush-theme', isLight ? 'light' : 'dark');
+        toggle.textContent = isLight ? '☀ Light' : '☾ Night';
+        toggle.setAttribute('aria-pressed', isLight);
+      });
+    }
+
+    // Subscribe (dummy)
+    function initForm(){
+      const form = document.getElementById('form');
+      const msg = document.getElementById('formMsg');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('email').value.trim();
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+          msg.textContent = 'Please enter a valid email.'; return;
+        }
+        // Simulate success
+        msg.textContent = 'Thank you! You\'ll get tonight\'s story at bedtime.';
+        form.reset();
+      });
+    }
+
+    // Boot
+    renderLibrary();
+    initPlayer(pickTonightsStory());
+    bindControls();
+    initTheme();
+    initForm();
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
